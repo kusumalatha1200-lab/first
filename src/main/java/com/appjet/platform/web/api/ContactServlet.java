@@ -17,13 +17,13 @@ public class ContactServlet extends ApiServlet {
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
         String name = param(req, "name");
         String email = param(req, "email");
-        String topic = param(req, "topic");
+        String topic = param(req, "subject");
         String message = param(req, "message");
 
         Map<String, String> errors = new LinkedHashMap<>();
         putIfPresent(errors, "name", Validation.name(name));
         putIfPresent(errors, "email", Validation.email(email));
-        putIfPresent(errors, "topic", Validation.topic(topic));
+        putIfPresent(errors, "subject", Validation.topic(topic));
         putIfPresent(errors, "message", Validation.message(message));
         if (!errors.isEmpty()) {
             validationErrors(resp, errors);

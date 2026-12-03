@@ -55,7 +55,7 @@
     region.textContent = '';
     var toast = document.createElement('div');
     toast.className = 'toast' + (tone === 'error' ? ' toast--error' : '');
-    toast.innerHTML = Nova.icon(tone === 'error' ? 'alert' : 'check');
+    toast.innerHTML = Nova.icon(tone === 'error' ? 'info' : 'check');
     var label = document.createElement('span');
     label.textContent = message;
     toast.appendChild(label);
@@ -123,7 +123,7 @@
       if (!button.dataset.idleLabel) button.dataset.idleLabel = button.innerHTML;
       button.classList.add('is-loading');
       button.disabled = true;
-      button.innerHTML = '<span class="spinner" aria-hidden="true"></span>' +
+      button.innerHTML = '<span class="btn__spinner" aria-hidden="true"></span>' +
         '<span>' + (label || 'Please wait…') + '</span>';
     } else {
       button.classList.remove('is-loading');

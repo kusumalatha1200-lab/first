@@ -1,0 +1,9 @@
+# Maven build output
+target/
+*.war
+
+# IDE and OS noise
+.idea/
+.vscode/
+*.iml
+.DS_Store

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Minimal Tomcat server configuration.
+  The HTTP port is resolved from the port.http system property (-Dport.http=$PORT),
+  so the container follows the platform-assigned port. AJP and shutdown ports are
+  disabled because the container is terminated by signals.
+-->
+<Server port="-1" shutdown="SHUTDOWN">
+
+  <Listener className="org.apache.catalina.startup.VersionLoggerListener" />
+  <Listener className="org.apache.catalina.core.JreMemoryLeakPreventionListener" />
+  <Listener className="org.apache.catalina.core.ThreadLocalLeakPreventionListener" />
+  <Listener className="org.apache.catalina.mbeans.GlobalResourcesLifecycleListener" />
+
+  <Service name="Catalina">
+
+    <Connector port="${port.http}"
+               protocol="HTTP/1.1"
+               address="0.0.0.0"
+               connectionTimeout="20000"
+               maxThreads="150"
+               minSpareThreads="10"
+               URIEncoding="UTF-8"
+               compression="on"
+               compressionMinSize="1024"
+               compressibleMimeType="text/html,text/css,text/javascript,application/javascript,application/json,image/svg+xml" />
+
+    <Engine name="Catalina" defaultHost="localhost">
+
+      <Host name="localhost" appBase="webapps" unpackWARs="true" autoDeploy="false">
+        <Valve className="org.apache.catalina.valves.AccessLogValve"
+               directory="logs"
+               prefix="access"
+               suffix=".log"
+               pattern="combined" />
+      </Host>
+
+    </Engine>
+  </Service>
+</Server>

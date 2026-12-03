@@ -39,6 +39,6 @@ WORKDIR /opt/tomcat
 EXPOSE 8080
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=25s --retries=3 \
-  CMD curl -fsS "http://127.0.0.1:${PORT}/api/health" || exit 1
+  CMD curl -fsS "http://127.0.0.1:${PORT}/hello" || exit 1
 
 CMD ["sh", "-c", "exec java -Dfile.encoding=UTF-8 -XX:MaxRAMPercentage=70 -XX:+ExitOnOutOfMemoryError -Dport.http=${PORT} -cp /opt/tomcat/bin/bootstrap.jar:/opt/tomcat/bin/tomcat-juli.jar org.apache.catalina.startup.Bootstrap start"]

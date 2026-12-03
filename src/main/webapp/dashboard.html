@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<!--
+  dashboard.html — DASHBOARD PAGE
+  Location: src/main/webapp/dashboard.html
+  Handled by js/dashboard.js, which:
+    * reads the session from com.ek.SessionServlet (/session) and redirects
+      guests to login.html
+    * fills [data-user-name], [data-user-email], [data-user-initials]
+    * shows the stored message count in #stat-messages (from /contact)
+    * runs the [data-action] buttons and signs out through /logout (#sign-out)
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard — Ek</title>
+  <meta name="description" content="Your Ek workspace overview: metrics, quick actions and recent activity." />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234f46e5'/%3E%3Ctext x='16' y='22' font-family='system-ui' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3Eek%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="dash" id="dashboard">
+    <!-- Sidebar -->
+    <aside class="dash__sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">ek</span>
+        Ek
+      </a>
+
+      <nav class="dash__nav" aria-label="Workspace">
+        <span class="dash__nav-label">Workspace</span>
+        <a class="dash__link is-active" href="dashboard.html" aria-current="page">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>
+          Overview
+        </a>
+        <a class="dash__link" href="services.html">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
+          Services
+        </a>
+        <a class="dash__link" href="contact.html">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z" /><path d="m4 7 8 6 8-6" /></svg>
+          Messages
+        </a>
+        <a class="dash__link" href="about.html">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
+          About
+        </a>
+      </nav>
+
+      <div class="dash__user">
+        <span class="avatar" data-user-initials aria-hidden="true">EK</span>
+        <div>
+          <span class="dash__user-name" data-user-name>Signed-in user</span>
+          <span class="dash__user-email" data-user-email>—</span>
+        </div>
+      </div>
+
+      <button class="btn btn--ghost btn--block btn--sm" id="sign-out" type="button">Sign out</button>
+    </aside>
+
+    <!-- Main area -->
+    <main class="dash__main" id="main">
+      <div class="dash__topbar">
+        <div>
+          <span class="eyebrow">Overview</span>
+          <h1>Welcome back, <span data-user-name>friend</span></h1>
+          <p class="muted">Here is what is happening across your workspace today.</p>
+        </div>
+        <a class="btn btn--primary btn--sm" href="contact.html">New message</a>
+      </div>
+
+      <section class="dash__stats" aria-label="Key metrics">
+        <article class="card stat-card">
+          <span class="stat-card__label">Open tasks</span>
+          <strong class="stat-card__value">24</strong>
+          <span class="stat-card__hint">6 due this week</span>
+        </article>
+        <article class="card stat-card">
+          <span class="stat-card__label">Active projects</span>
+          <strong class="stat-card__value">5</strong>
+          <span class="stat-card__hint">2 launching soon</span>
+        </article>
+        <article class="card stat-card">
+          <span class="stat-card__label">Messages received</span>
+          <strong class="stat-card__value" id="stat-messages">0</strong>
+          <span class="stat-card__hint">Live from ContactServlet</span>
+        </article>
+        <article class="card stat-card">
+          <span class="stat-card__label">Completion</span>
+          <strong class="stat-card__value">88%</strong>
+          <span class="stat-card__hint">Across all projects</span>
+        </article>
+      </section>
+
+      <section class="dash__grid">
+        <div class="card">
+          <h2>Quick actions</h2>
+          <p class="muted">Shortcuts to the parts of the platform you use most.</p>
+          <div class="dash__actions">
+            <button class="btn btn--primary btn--sm" type="button" data-action="New project">New project</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-action="Invite teammate">Invite teammate</button>
+            <a class="btn btn--ghost btn--sm" href="contact.html">Send a message</a>
+            <a class="btn btn--ghost btn--sm" href="index.html">View public site</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Recent activity</h2>
+          <ul class="activity">
+            <li><span class="activity__dot" aria-hidden="true"></span><span>Signed in to the workspace</span><time>Just now</time></li>
+            <li><span class="activity__dot" aria-hidden="true"></span><span>Reviewed the contact pipeline</span><time>12 min ago</time></li>
+            <li><span class="activity__dot" aria-hidden="true"></span><span>Updated project milestones</span><time>1 hour ago</time></li>
+            <li><span class="activity__dot" aria-hidden="true"></span><span>Deployed the latest build</span><time>Yesterday</time></li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+</body>
+</html>

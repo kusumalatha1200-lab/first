@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!--
+  error.html — GENERIC ERROR PAGE
+  Location: src/main/webapp/error.html
+  Referenced from web.xml for any uncaught exception (HTTP 500).
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Something went wrong — Ek</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body class="auth-body">
+  <main id="main" class="auth">
+    <div class="card auth__card reveal">
+      <span class="eyebrow">Error 500</span>
+      <h1>Something went wrong</h1>
+      <p class="muted">A servlet could not finish the request. Reload the page, or go back to the home page and try again.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="index.html">Go to home</a>
+        <a class="btn btn--ghost" href="contact.html">Contact us</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

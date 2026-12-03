@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<!--
+  contact.html — CONTACT PAGE
+  Location: src/main/webapp/contact.html
+  The form (#contact-form) is handled by js/contact.js, which posts to
+  com.ek.ContactServlet (/contact). Element ids used by that script:
+    contact-name / contact-name-error, contact-email / contact-email-error,
+    contact-message / contact-message-error, contact-alert
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact — Ek</title>
+  <meta name="description" content="Send a message to the Ek team. The form is validated in the browser and again in the Java servlet." />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234f46e5'/%3E%3Ctext x='16' y='22' font-family='system-ui' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3Eek%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">ek</span>
+        Ek
+      </a>
+      <ul class="nav__links" id="nav-links">
+        <li><a class="nav__link" href="index.html">Home</a></li>
+        <li><a class="nav__link" href="services.html">Services</a></li>
+        <li><a class="nav__link" href="about.html">About</a></li>
+        <li><a class="nav__link is-active" href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+      <div class="nav__actions">
+        <span data-session-slot></span>
+        <a class="btn btn--ghost btn--sm" href="login.html">Sign in</a>
+        <a class="btn btn--primary btn--sm" href="login.html">Get started</a>
+        <button class="nav__toggle" type="button" data-nav-toggle
+                aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container split split--form">
+        <!-- Form card -->
+        <div class="card reveal">
+          <span class="eyebrow">Contact</span>
+          <h1>Send us a message</h1>
+          <p class="muted">Fill in the three fields below. The browser checks them first, then
+            <code>ContactServlet</code> checks them again and returns a reference number.</p>
+
+          <form id="contact-form" novalidate>
+            <div class="field">
+              <label class="field__label" for="contact-name">Your name</label>
+              <input class="field__input" id="contact-name" name="name" type="text"
+                     autocomplete="name" placeholder="Ava Bennett" maxlength="80" />
+              <p class="field__error" id="contact-name-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="contact-email">Email address</label>
+              <input class="field__input" id="contact-email" name="email" type="email"
+                     autocomplete="email" placeholder="you@example.com" maxlength="120" />
+              <p class="field__error" id="contact-email-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="contact-message">Message</label>
+              <textarea class="field__input" id="contact-message" name="message" rows="5"
+                        placeholder="Tell us what you are building…" maxlength="2000"></textarea>
+              <p class="field__error" id="contact-message-error" aria-live="polite"></p>
+            </div>
+
+            <div class="alert" id="contact-alert" role="status" aria-live="polite"></div>
+
+            <button class="btn btn--primary btn--block" type="submit">Send message</button>
+          </form>
+        </div>
+
+        <!-- Side information -->
+        <aside class="reveal" style="--d: 100ms">
+          <div class="card">
+            <h2>Other ways to reach us</h2>
+            <ul class="fact-list">
+              <li><span>Email</span><strong><a href="mailto:hello@ek.dev">hello@ek.dev</a></strong></li>
+              <li><span>Reply time</span><strong>Within one working day</strong></li>
+              <li><span>Hours</span><strong>Mon–Fri, 9:00–17:00</strong></li>
+            </ul>
+          </div>
+
+          <div class="card" style="margin-top: 1rem">
+            <h2>What happens next</h2>
+            <ol class="check-list check-list--ordered">
+              <li>JavaScript validates the fields.</li>
+              <li><code>ContactServlet</code> validates them again.</li>
+              <li>Your message is stored with a reference like <code>EK-1001</code>.</li>
+            </ol>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a class="brand" href="index.html">
+            <span class="brand__mark" aria-hidden="true">ek</span>
+            Ek
+          </a>
+          <p class="footer__blurb">A calm, responsive platform built with HTML, CSS, JavaScript and Java Servlets.</p>
+        </div>
+        <div>
+          <h2 class="footer__title">Product</h2>
+          <ul class="footer__list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer__title">Account</h2>
+          <ul class="footer__list">
+            <li><a href="login.html">Sign in</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer__title">Support</h2>
+          <ul class="footer__list">
+            <li><a href="mailto:hello@ek.dev">hello@ek.dev</a></li>
+            <li><a href="contact.html">Send a message</a></li>
+            <li><a href="about.html">Our story</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> Ek. Built with Java Servlets, Maven and Tomcat.</span>
+        <a href="#main">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/contact.js" defer></script>
+</body>
+</html>

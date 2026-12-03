@@ -1,43 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  pom.xml — Maven project file (repository root)
+  ==============================================
+  This file describes how the project is built:
+    * groupId / artifactId / version  -> project identity (com.ek)
+    * packaging "war"                 -> produces target/ROOT.war for Apache Tomcat
+    * jakarta.servlet-api (provided)  -> the Servlet API comes from Tomcat, not the WAR
+  Nothing here changes the folder layout: sources stay in src/main/java,
+  web pages stay in src/main/webapp.
+-->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <groupId>com.appjet</groupId>
-  <artifactId>nova-platform</artifactId>
+  <groupId>com.ek</groupId>
+  <artifactId>ek-webapp</artifactId>
   <version>1.0.0</version>
   <packaging>war</packaging>
 
-  <name>Nova Platform</name>
-  <description>Modern workspace platform: Java Servlets, Maven build, Apache Tomcat runtime.</description>
+  <name>Ek Web Platform</name>
+  <description>Responsive platform built with HTML, CSS, JavaScript and Java Servlets.</description>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <maven.compiler.release>21</maven.compiler.release>
-    <junit.version>5.10.2</junit.version>
   </properties>
 
   <dependencies>
-    <!-- Servlet API is provided by the container (Apache Tomcat 10.1). -->
+    <!-- Provided by Apache Tomcat 10.1 at runtime, so it is not bundled into the WAR. -->
     <dependency>
       <groupId>jakarta.servlet</groupId>
       <artifactId>jakarta.servlet-api</artifactId>
       <version>6.0.0</version>
       <scope>provided</scope>
     </dependency>
-
-    <dependency>
-      <groupId>org.junit.jupiter</groupId>
-      <artifactId>junit-jupiter</artifactId>
-      <version>${junit.version}</version>
-      <scope>test</scope>
-    </dependency>
   </dependencies>
 
   <build>
-    <!-- Deployed as the root context so absolute asset and API paths resolve. -->
+    <!-- Deployed as the root context so "/", "/css/style.css" and "/hello" all resolve. -->
     <finalName>ROOT</finalName>
     <plugins>
       <plugin>
@@ -52,11 +54,6 @@
         <configuration>
           <failOnMissingWebXml>false</failOnMissingWebXml>
         </configuration>
-      </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-surefire-plugin</artifactId>
-        <version>3.2.5</version>
       </plugin>
     </plugins>
   </build>

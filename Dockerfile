@@ -18,7 +18,7 @@ ENV TOMCAT_VERSION=10.1.62 \
     PORT=8080 \
     LANG=C.UTF-8
 
-RUN echo "os-refresh 2026-06-10" \
+RUN echo "os-refresh 2026-12-03" \
  && apk upgrade --no-cache \
  && apk add --no-cache curl tar \
  && mkdir -p /opt/tomcat \

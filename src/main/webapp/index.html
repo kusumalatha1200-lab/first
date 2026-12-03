@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nova — A calmer way to run your work</title>
+  <meta name="description" content="Nova is a minimalist workspace that brings projects, insights and people together in one calm, beautifully organised place.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/marketing.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="container">
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="index.html">
+          <span class="brand__mark"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-sparkles"></use></svg></span>
+          Nova
+        </a>
+
+        <div class="nav__links" id="nav-links">
+          <a class="nav__link is-active" href="index.html" aria-current="page">Home</a>
+          <a class="nav__link" href="about.html">About</a>
+          <a class="nav__link" href="contact.html">Contact</a>
+          <a class="nav__link" href="dashboard.html">Dashboard</a>
+          <div class="nav__mobile-actions">
+            <a class="btn btn--soft btn--block" href="login.html">Sign in</a>
+            <a class="btn btn--primary btn--block" href="register.html">Get started</a>
+          </div>
+        </div>
+
+        <div class="nav__actions">
+          <a class="btn btn--ghost" href="login.html">Sign in</a>
+          <a class="btn btn--primary" href="register.html">
+            Get started
+            <svg class="icon icon--trail" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg>
+          </a>
+        </div>
+
+        <button class="nav__toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-menu"></use></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <span class="pill">
+            <span class="pill__dot" aria-hidden="true"></span>
+            Nova 2.0 is here
+          </span>
+
+          <h1 class="hero__title">
+            A calmer way to run<br>
+            <span class="grad-text">your best work.</span>
+          </h1>
+
+          <p class="hero__lead">
+            Welcome to Nova — a minimalist workspace where projects, insights and people live
+            together. Fewer tabs, less noise, and a clear view of what matters next.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="register.html">
+              Get started
+              <svg class="icon icon--trail" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg>
+            </a>
+            <a class="btn btn--soft btn--lg" href="#features">
+              Learn more
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-chevron-down"></use></svg>
+            </a>
+          </div>
+
+          <div class="hero__trust">
+            <div class="avatars" aria-hidden="true">
+              <span class="avatar">AR</span>
+              <span class="avatar">KM</span>
+              <span class="avatar">JL</span>
+              <span class="avatar">SD</span>
+            </div>
+            <p class="trust__text">
+              <strong>12,000+ teams</strong> plan their week with Nova
+            </p>
+            <div class="trust__stars" role="img" aria-label="Rated 4.9 out of 5">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-star"></use></svg>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-star"></use></svg>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-star"></use></svg>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-star"></use></svg>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-star"></use></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual" data-reveal>
+          <div class="float-card float-card--one">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>
+            <span>Sprint review approved<small>2 minutes ago</small></span>
+          </div>
+
+          <div class="preview">
+            <div class="preview__bar">
+              <span class="preview__dot" aria-hidden="true"></span>
+              <span class="preview__dot" aria-hidden="true"></span>
+              <span class="preview__dot" aria-hidden="true"></span>
+              <span class="preview__title">Overview · This week</span>
+            </div>
+
+            <div class="preview__grid">
+              <div class="preview__stat">
+                <span>Active</span>
+                <strong>24</strong>
+              </div>
+              <div class="preview__stat">
+                <span>On track</span>
+                <strong>96%</strong>
+              </div>
+              <div class="preview__stat">
+                <span>Focus</span>
+                <strong>7.4h</strong>
+              </div>
+            </div>
+
+            <div class="preview__chart" aria-hidden="true">
+              <span class="preview__bar-item"></span>
+              <span class="preview__bar-item"></span>
+              <span class="preview__bar-item"></span>
+              <span class="preview__bar-item"></span>
+              <span class="preview__bar-item"></span>
+              <span class="preview__bar-item"></span>
+            </div>
+          </div>
+
+          <div class="float-card float-card--two">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-trending-up"></use></svg>
+            <span>Delivery is 38% faster<small>vs. last quarter</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <span class="eyebrow">Everything in one place</span>
+          <h2 class="section__title">Thoughtfully designed for focused teams</h2>
+          <p class="section__lead">
+            Six essentials, nothing more. Each piece is built to remove friction so your team can
+            spend its energy on the work itself.
+          </p>
+        </div>
+
+        <div class="features">
+          <article class="feature" data-reveal>
+            <div class="feature__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-layers"></use></svg></div>
+            <h3>A unified workspace</h3>
+            <p>Projects, notes and decisions share one calm home, so context never gets lost between tools.</p>
+          </article>
+
+          <article class="feature" data-reveal>
+            <div class="feature__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-chart"></use></svg></div>
+            <h3>Insights that read clearly</h3>
+            <p>Live dashboards surface progress, capacity and risk in plain language — no spreadsheet gymnastics.</p>
+          </article>
+
+          <article class="feature" data-reveal>
+            <div class="feature__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-shield"></use></svg></div>
+            <h3>Secure by default</h3>
+            <p>Hashed credentials, scoped sessions and encrypted transport are standard, not an upgrade.</p>
+          </article>
+
+          <article class="feature" data-reveal>
+            <div class="feature__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-bolt"></use></svg></div>
+            <h3>Fast where it counts</h3>
+            <p>A lightweight interface keeps every page responsive, even on a slow connection or an older laptop.</p>
+          </article>
+
+          <article class="feature" data-reveal>
+            <div class="feature__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-users"></use></svg></div>
+            <h3>Built for real teams</h3>
+            <p>Invite collaborators, share a view and keep everyone aligned without another status meeting.</p>
+          </article>
+
+          <article class="feature" data-reveal>
+            <div class="feature__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-target"></use></svg></div>
+            <h3>Goals you can follow</h3>
+            <p>Turn a quarterly ambition into visible milestones, then watch them close week after week.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="stats-band" data-reveal>
+          <div class="stat">
+            <span class="stat__value">12k+</span>
+            <span class="stat__label">Teams onboarded</span>
+          </div>
+          <div class="stat">
+            <span class="stat__value">99.98%</span>
+            <span class="stat__label">Platform uptime</span>
+          </div>
+          <div class="stat">
+            <span class="stat__value">4.9/5</span>
+            <span class="stat__label">Average rating</span>
+          </div>
+          <div class="stat">
+            <span class="stat__value">38%</span>
+            <span class="stat__label">Faster delivery</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonial -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="quote" data-reveal>
+          <div>
+            <span class="eyebrow">Loved by teams</span>
+            <blockquote class="quote__text">
+              “We replaced four tools with Nova and our planning meeting dropped from ninety
+              minutes to twenty. It is the first workspace the whole team actually enjoys opening.”
+            </blockquote>
+            <div class="quote__author">
+              <span class="avatar" aria-hidden="true">AM</span>
+              <div>
+                <div class="quote__name">Amara Mensah</div>
+                <div class="quote__role">Head of Product, Northwind Studio</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="quote__panel">
+            <div class="quote__metric"><span>Planning time</span><strong>−78%</strong></div>
+            <div class="quote__metric"><span>Tools replaced</span><strong>4 → 1</strong></div>
+            <div class="quote__metric"><span>Team adoption</span><strong>100%</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="cta" data-reveal>
+          <h2>Start your calmest quarter yet</h2>
+          <p>Create a free workspace in under a minute. No credit card, no setup call, no clutter.</p>
+          <div class="cta__actions">
+            <a class="btn btn--white btn--lg" href="register.html">
+              Create free account
+              <svg class="icon icon--trail" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg>
+            </a>
+            <a class="btn btn--outline-light btn--lg" href="contact.html">Talk to us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__about">
+          <a class="brand" href="index.html">
+            <span class="brand__mark"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-sparkles"></use></svg></span>
+            Nova
+          </a>
+          <p class="footer__tagline">
+            A minimalist workspace for teams who would rather do the work than manage the tools.
+          </p>
+          <div class="footer__socials">
+            <a class="social-link" href="contact.html" aria-label="Contact Nova">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-github"></use></svg>
+            </a>
+            <a class="social-link" href="contact.html" aria-label="Nova on social">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-x-social"></use></svg>
+            </a>
+            <a class="social-link" href="contact.html" aria-label="Nova on LinkedIn">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-linkedin"></use></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer__col">
+          <h3>Product</h3>
+          <ul class="footer__list">
+            <li><a href="#features">Features</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="register.html">Get started</a></li>
+            <li><a href="about.html">Why Nova</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h3>Company</h3>
+          <ul class="footer__list">
+            <li><a href="about.html">About</a></li>
+            <li><a href="about.html#team">Team</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="contact.html#faq">Support</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h3>Account</h3>
+          <ul class="footer__list">
+            <li><a href="login.html">Sign in</a></li>
+            <li><a href="register.html">Create account</a></li>
+            <li><a href="dashboard.html">Your workspace</a></li>
+            <li><a href="api/health">System status</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> Nova Platform. All rights reserved.</span>
+        <div class="footer__legal">
+          <a href="about.html">Privacy</a>
+          <a href="about.html">Terms</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

@@ -1,117 +1,99 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  src/main/webapp/WEB-INF/web.xml — deployment descriptor
+  =======================================================
+  This is where the Java Servlets are configured (no annotations needed):
+    1. <servlet>          declares a class and gives it a name
+    2. <servlet-mapping>  connects that name to a URL pattern
+  Tomcat reads this file at startup, so "/hello" runs com.ek.HelloServlet.
+  Files inside WEB-INF are never served directly to the browser.
+-->
 <web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
          version="6.0">
 
-  <display-name>Nova Platform</display-name>
+  <display-name>Ek Web Platform</display-name>
 
+  <!-- "/" opens index.html -->
   <welcome-file-list>
     <welcome-file>index.html</welcome-file>
   </welcome-file-list>
 
+  <!-- Session settings used by the login pages. -->
   <session-config>
-    <session-timeout>60</session-timeout>
+    <session-timeout>30</session-timeout>
     <cookie-config>
-      <name>NOVA_SESSION</name>
+      <name>EK_SESSION</name>
       <http-only>true</http-only>
-      <secure>false</secure>
     </cookie-config>
     <tracking-mode>COOKIE</tracking-mode>
   </session-config>
 
-  <!-- ============ API servlets ============ -->
-
+  <!-- ============================================================
+       1. HelloServlet  ->  GET /hello
+          The home page calls this URL and shows the Java reply.
+       ============================================================ -->
   <servlet>
-    <servlet-name>HealthServlet</servlet-name>
-    <servlet-class>com.appjet.platform.web.api.HealthServlet</servlet-class>
+    <servlet-name>HelloServlet</servlet-name>
+    <servlet-class>com.ek.HelloServlet</servlet-class>
     <load-on-startup>1</load-on-startup>
   </servlet>
   <servlet-mapping>
-    <servlet-name>HealthServlet</servlet-name>
-    <url-pattern>/api/health</url-pattern>
+    <servlet-name>HelloServlet</servlet-name>
+    <url-pattern>/hello</url-pattern>
   </servlet-mapping>
 
-  <servlet>
-    <servlet-name>SessionServlet</servlet-name>
-    <servlet-class>com.appjet.platform.web.api.SessionServlet</servlet-class>
-  </servlet>
-  <servlet-mapping>
-    <servlet-name>SessionServlet</servlet-name>
-    <url-pattern>/api/session</url-pattern>
-  </servlet-mapping>
-
-  <servlet>
-    <servlet-name>RegisterServlet</servlet-name>
-    <servlet-class>com.appjet.platform.web.api.RegisterServlet</servlet-class>
-  </servlet>
-  <servlet-mapping>
-    <servlet-name>RegisterServlet</servlet-name>
-    <url-pattern>/api/register</url-pattern>
-  </servlet-mapping>
-
-  <servlet>
-    <servlet-name>LoginServlet</servlet-name>
-    <servlet-class>com.appjet.platform.web.api.LoginServlet</servlet-class>
-  </servlet>
-  <servlet-mapping>
-    <servlet-name>LoginServlet</servlet-name>
-    <url-pattern>/api/login</url-pattern>
-  </servlet-mapping>
-
-  <servlet>
-    <servlet-name>LogoutServlet</servlet-name>
-    <servlet-class>com.appjet.platform.web.api.LogoutServlet</servlet-class>
-  </servlet>
-  <servlet-mapping>
-    <servlet-name>LogoutServlet</servlet-name>
-    <url-pattern>/api/logout</url-pattern>
-  </servlet-mapping>
-
-  <servlet>
-    <servlet-name>DashboardServlet</servlet-name>
-    <servlet-class>com.appjet.platform.web.api.DashboardServlet</servlet-class>
-  </servlet>
-  <servlet-mapping>
-    <servlet-name>DashboardServlet</servlet-name>
-    <url-pattern>/api/dashboard</url-pattern>
-  </servlet-mapping>
-
-  <servlet>
-    <servlet-name>ActionsServlet</servlet-name>
-    <servlet-class>com.appjet.platform.web.api.ActionsServlet</servlet-class>
-  </servlet>
-  <servlet-mapping>
-    <servlet-name>ActionsServlet</servlet-name>
-    <url-pattern>/api/actions</url-pattern>
-  </servlet-mapping>
-
+  <!-- ============================================================
+       2. ContactServlet  ->  POST /contact (send), GET /contact (count)
+       ============================================================ -->
   <servlet>
     <servlet-name>ContactServlet</servlet-name>
-    <servlet-class>com.appjet.platform.web.api.ContactServlet</servlet-class>
+    <servlet-class>com.ek.ContactServlet</servlet-class>
   </servlet>
   <servlet-mapping>
     <servlet-name>ContactServlet</servlet-name>
-    <url-pattern>/api/contact</url-pattern>
+    <url-pattern>/contact</url-pattern>
   </servlet-mapping>
 
-  <!-- ============ Session guard for member-only endpoints ============ -->
+  <!-- ============================================================
+       3. LoginServlet  ->  POST /login
+       ============================================================ -->
+  <servlet>
+    <servlet-name>LoginServlet</servlet-name>
+    <servlet-class>com.ek.LoginServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>LoginServlet</servlet-name>
+    <url-pattern>/login</url-pattern>
+  </servlet-mapping>
 
-  <filter>
-    <filter-name>AuthFilter</filter-name>
-    <filter-class>com.appjet.platform.web.AuthFilter</filter-class>
-  </filter>
-  <filter-mapping>
-    <filter-name>AuthFilter</filter-name>
-    <url-pattern>/api/dashboard</url-pattern>
-  </filter-mapping>
-  <filter-mapping>
-    <filter-name>AuthFilter</filter-name>
-    <url-pattern>/api/actions</url-pattern>
-  </filter-mapping>
+  <!-- ============================================================
+       4. LogoutServlet  ->  POST /logout
+       ============================================================ -->
+  <servlet>
+    <servlet-name>LogoutServlet</servlet-name>
+    <servlet-class>com.ek.LogoutServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>LogoutServlet</servlet-name>
+    <url-pattern>/logout</url-pattern>
+  </servlet-mapping>
 
-  <!-- ============ Friendly error pages ============ -->
+  <!-- ============================================================
+       5. SessionServlet  ->  GET /session
+          Tells the dashboard who is signed in.
+       ============================================================ -->
+  <servlet>
+    <servlet-name>SessionServlet</servlet-name>
+    <servlet-class>com.ek.SessionServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>SessionServlet</servlet-name>
+    <url-pattern>/session</url-pattern>
+  </servlet-mapping>
 
+  <!-- Friendly error pages instead of Tomcat's default report. -->
   <error-page>
     <error-code>404</error-code>
     <location>/404.html</location>
@@ -124,9 +106,5 @@
   <mime-mapping>
     <extension>svg</extension>
     <mime-type>image/svg+xml</mime-type>
-  </mime-mapping>
-  <mime-mapping>
-    <extension>webmanifest</extension>
-    <mime-type>application/manifest+json</mime-type>
   </mime-mapping>
 </web-app>

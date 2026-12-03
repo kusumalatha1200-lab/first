@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<!--
+  about.html — ABOUT PAGE
+  Location: src/main/webapp/about.html
+  A new page added next to index.html; no existing file or package was renamed.
+  Sections: header → intro → story → values → facts → call to action → footer.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About — Ek</title>
+  <meta name="description" content="Why Ek exists: a small, calm platform built with Java Servlets, Maven and Tomcat." />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234f46e5'/%3E%3Ctext x='16' y='22' font-family='system-ui' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3Eek%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">ek</span>
+        Ek
+      </a>
+      <ul class="nav__links" id="nav-links">
+        <li><a class="nav__link" href="index.html">Home</a></li>
+        <li><a class="nav__link" href="services.html">Services</a></li>
+        <li><a class="nav__link is-active" href="about.html" aria-current="page">About</a></li>
+        <li><a class="nav__link" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav__actions">
+        <span data-session-slot></span>
+        <a class="btn btn--ghost btn--sm" href="login.html">Sign in</a>
+        <a class="btn btn--primary btn--sm" href="login.html">Get started</a>
+        <button class="nav__toggle" type="button" data-nav-toggle
+                aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Intro -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">About Ek</span>
+          <h1>A small platform with a clear purpose</h1>
+          <p>Ek started as a teaching project: prove that a beautiful, responsive site and a real
+            Java backend can live in the same simple Maven structure — without a framework in the way.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story: text + side card -->
+    <section class="section">
+      <div class="container split">
+        <div class="reveal">
+          <h2>Built to be read</h2>
+          <p class="lead">Most starter projects grow a second folder structure before they grow a
+            feature. Ek keeps the original layout you already know: <code>pom.xml</code> at the root,
+            Java under <code>com/ek</code>, pages in <code>webapp</code>, and one
+            <code>web.xml</code> that names every servlet.</p>
+          <p>Each page is a plain HTML file. Shared styling lives in two stylesheets, behaviour in
+            four small scripts, and every backend action is a short servlet class. You can follow a
+            click from the button to the Java method in a few seconds.</p>
+          <ul class="check-list">
+            <li>No build step for the front end — Tomcat serves the files as they are.</li>
+            <li>Servlets are registered in <code>web.xml</code>, not scattered across annotations.</li>
+            <li>Sessions, forms and JSON replies are all written by hand, so nothing is hidden.</li>
+          </ul>
+        </div>
+
+        <aside class="card reveal" style="--d: 100ms">
+          <h3>At a glance</h3>
+          <ul class="fact-list">
+            <li><span>Backend</span><strong>Java Servlets 6.0</strong></li>
+            <li><span>Build tool</span><strong>Apache Maven</strong></li>
+            <li><span>Server</span><strong>Apache Tomcat 10.1</strong></li>
+            <li><span>Front end</span><strong>HTML · CSS · JavaScript</strong></li>
+            <li><span>Packaging</span><strong>WAR file</strong></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Values -->
+    <section class="section section--wash">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Principles</span>
+          <h2>Four rules we design by</h2>
+        </div>
+        <div class="grid grid--2">
+          <article class="card card--hover reveal">
+            <h3>Calm before clever</h3>
+            <p>Generous white space, one accent colour and soft gradients. Nothing competes for attention.</p>
+          </article>
+          <article class="card card--hover reveal" style="--d: 60ms">
+            <h3>Readable code</h3>
+            <p>Every class has a single job and a short comment. Names say what they do.</p>
+          </article>
+          <article class="card card--hover reveal">
+            <h3>Accessible by default</h3>
+            <p>Labels, focus rings, skip links and live regions are part of the markup, not an afterthought.</p>
+          </article>
+          <article class="card card--hover reveal" style="--d: 60ms">
+            <h3>Fast on any screen</h3>
+            <p>Two stylesheets, four scripts and no external UI library keep the pages light.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <h2>Want to see it running?</h2>
+          <p>Open the dashboard with the demo account, or send a note through the contact servlet.</p>
+          <div class="hero__actions" style="justify-content: center">
+            <a class="btn btn--ghost btn--lg" href="login.html">Sign in</a>
+            <a class="btn btn--ghost btn--lg" href="contact.html">Contact us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a class="brand" href="index.html">
+            <span class="brand__mark" aria-hidden="true">ek</span>
+            Ek
+          </a>
+          <p class="footer__blurb">A calm, responsive platform built with HTML, CSS, JavaScript and Java Servlets.</p>
+        </div>
+        <div>
+          <h2 class="footer__title">Product</h2>
+          <ul class="footer__list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer__title">Account</h2>
+          <ul class="footer__list">
+            <li><a href="login.html">Sign in</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer__title">Support</h2>
+          <ul class="footer__list">
+            <li><a href="mailto:hello@ek.dev">hello@ek.dev</a></li>
+            <li><a href="contact.html">Send a message</a></li>
+            <li><a href="about.html">Our story</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> Ek. Built with Java Servlets, Maven and Tomcat.</span>
+        <a href="#main">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

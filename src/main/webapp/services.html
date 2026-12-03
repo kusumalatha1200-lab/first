@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<!--
+  services.html — SERVICES PAGE
+  Location: src/main/webapp/services.html
+  A new page; the original files and package names are untouched.
+  Sections: header → intro → service cards → process → call to action → footer.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Services — Ek</title>
+  <meta name="description" content="What the Ek platform offers: a servlet-powered home page, secure sign-in, a contact pipeline and a clear dashboard." />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234f46e5'/%3E%3Ctext x='16' y='22' font-family='system-ui' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3Eek%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">ek</span>
+        Ek
+      </a>
+      <ul class="nav__links" id="nav-links">
+        <li><a class="nav__link" href="index.html">Home</a></li>
+        <li><a class="nav__link is-active" href="services.html" aria-current="page">Services</a></li>
+        <li><a class="nav__link" href="about.html">About</a></li>
+        <li><a class="nav__link" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav__actions">
+        <span data-session-slot></span>
+        <a class="btn btn--ghost btn--sm" href="login.html">Sign in</a>
+        <a class="btn btn--primary btn--sm" href="login.html">Get started</a>
+        <button class="nav__toggle" type="button" data-nav-toggle
+                aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section section--tight">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Services</span>
+          <h1>Four things the platform does well</h1>
+          <p>Each one is a page plus a servlet, so you can read the whole feature in a single file pair.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid grid--2">
+          <article class="card card--hover feature reveal">
+            <span class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z" /><path d="M4 9h16M8 13h6" /></svg>
+            </span>
+            <h2>Servlet-powered pages</h2>
+            <p>The home page asks <code>HelloServlet</code> for a greeting and prints it without a reload.</p>
+            <ul class="check-list">
+              <li><code>GET /hello?name=Ava</code></li>
+              <li>JSON reply, rendered by <code>js/main.js</code></li>
+              <li>Registered in <code>web.xml</code></li>
+            </ul>
+          </article>
+
+          <article class="card card--hover feature reveal" style="--d: 60ms">
+            <span class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+            </span>
+            <h2>Sign-in and sessions</h2>
+            <p><code>LoginServlet</code> checks the credentials and keeps the user in an HTTP session.</p>
+            <ul class="check-list">
+              <li>Wrong details return a friendly message</li>
+              <li><code>SessionServlet</code> reports who is signed in</li>
+              <li><code>LogoutServlet</code> clears the session</li>
+            </ul>
+          </article>
+
+          <article class="card card--hover feature reveal">
+            <span class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z" /><path d="m4 7 8 6 8-6" /></svg>
+            </span>
+            <h2>Contact pipeline</h2>
+            <p>The form is validated twice — in the browser and again in <code>ContactServlet</code>.</p>
+            <ul class="check-list">
+              <li>Field-level error messages</li>
+              <li>A reference number for every message</li>
+              <li>Count shown on the dashboard</li>
+            </ul>
+          </article>
+
+          <article class="card card--hover feature reveal" style="--d: 60ms">
+            <span class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></svg>
+            </span>
+            <h2>Responsive dashboard</h2>
+            <p>One workspace page that works from a 390 px phone up to a wide desktop monitor.</p>
+            <ul class="check-list">
+              <li>Sidebar collapses on small screens</li>
+              <li>Cards reflow into a single column</li>
+              <li>Keyboard and screen-reader friendly</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--wash">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Process</span>
+          <h2>From request to response</h2>
+        </div>
+        <div class="grid grid--3 steps">
+          <article class="card step reveal">
+            <h3>1 · Request</h3>
+            <p>The browser calls a URL such as <code>/contact</code> with a form body.</p>
+          </article>
+          <article class="card step reveal" style="--d: 80ms">
+            <h3>2 · Servlet</h3>
+            <p>Tomcat hands the request to the class named in <code>web.xml</code>.</p>
+          </article>
+          <article class="card step reveal" style="--d: 160ms">
+            <h3>3 · Response</h3>
+            <p>The servlet answers with JSON and the page updates in place.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <h2>Start with the home page</h2>
+          <p>Type a name in the demo card and watch the servlet reply, then sign in to see the dashboard.</p>
+          <div class="hero__actions" style="justify-content: center">
+            <a class="btn btn--ghost btn--lg" href="index.html">Back to home</a>
+            <a class="btn btn--ghost btn--lg" href="login.html">Sign in</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a class="brand" href="index.html">
+            <span class="brand__mark" aria-hidden="true">ek</span>
+            Ek
+          </a>
+          <p class="footer__blurb">A calm, responsive platform built with HTML, CSS, JavaScript and Java Servlets.</p>
+        </div>
+        <div>
+          <h2 class="footer__title">Product</h2>
+          <ul class="footer__list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer__title">Account</h2>
+          <ul class="footer__list">
+            <li><a href="login.html">Sign in</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer__title">Support</h2>
+          <ul class="footer__list">
+            <li><a href="mailto:hello@ek.dev">hello@ek.dev</a></li>
+            <li><a href="contact.html">Send a message</a></li>
+            <li><a href="about.html">Our story</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> Ek. Built with Java Servlets, Maven and Tomcat.</span>
+        <a href="#main">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

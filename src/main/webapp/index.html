@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<!--
+  index.html — HOME PAGE
+  Location: src/main/webapp/index.html
+  Sections of this file, in order:
+    1. <head>       meta tags, fonts, shared stylesheets
+    2. <header>     sticky navigation (mobile menu button included)
+    3. <main>
+         a. hero      headline + buttons + the live servlet demo card
+         b. stats     small technology strip
+         c. features  six feature cards
+         d. steps     "how it works"
+         e. cta       closing call to action
+    4. <footer>     links + copyright
+    5. <script>     js/main.js calls the Java servlet at /hello
+  The page itself is plain HTML/CSS/JS; all server work happens in com.ek.HelloServlet.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ek — one calm place for your team's work</title>
+  <meta name="description" content="Ek is a clean, responsive web platform built with HTML, CSS, JavaScript and Java Servlets on Apache Tomcat." />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234f46e5'/%3E%3Ctext x='16' y='22' font-family='system-ui' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3Eek%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ 2. HEADER / NAVIGATION ============ -->
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">ek</span>
+        Ek
+      </a>
+
+      <ul class="nav__links" id="nav-links">
+        <li><a class="nav__link is-active" href="index.html" aria-current="page">Home</a></li>
+        <li><a class="nav__link" href="services.html">Services</a></li>
+        <li><a class="nav__link" href="about.html">About</a></li>
+        <li><a class="nav__link" href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <span data-session-slot></span>
+        <a class="btn btn--ghost btn--sm" href="login.html">Sign in</a>
+        <a class="btn btn--primary btn--sm" href="login.html">Get started</a>
+        <button class="nav__toggle" type="button" data-nav-toggle
+                aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ 3a. HERO + SERVLET DEMO ============ -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <span class="badge reveal">Maven · Java Servlet · Tomcat</span>
+          <h1 class="reveal" style="--d: 60ms">
+            One calm place for everything your <span class="gradient-text">team builds</span>.
+          </h1>
+          <p class="lead hero__lead reveal" style="--d: 120ms">
+            Ek is a modern, responsive platform where the pages stay simple and the logic lives in
+            Java Servlets. Type your name in the card and watch the home page talk to the backend
+            in real time.
+          </p>
+
+          <div class="hero__actions reveal" style="--d: 180ms">
+            <a class="btn btn--primary btn--lg" href="login.html">
+              Get started
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="services.html">Learn more</a>
+          </div>
+
+          <ul class="hero__meta reveal" style="--d: 240ms">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+              Servlet-powered replies
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+              Responsive on every screen
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+              Accessible by default
+            </li>
+          </ul>
+        </div>
+
+        <!-- The live card: its form is handled by js/main.js, which calls /hello -->
+        <div class="demo reveal" style="--d: 160ms">
+          <div class="demo__head">
+            <span class="demo__title">Talk to the Java backend</span>
+            <span class="chip"><span class="chip__dot" aria-hidden="true"></span><span id="hello-status">Connecting…</span></span>
+          </div>
+
+          <form class="demo__form" id="hello-form">
+            <label class="sr-only" for="hello-name">Your name</label>
+            <input id="hello-name" name="name" type="text" placeholder="Your name" autocomplete="given-name" maxlength="40" />
+            <button class="btn btn--primary btn--sm" type="submit">Say hello</button>
+          </form>
+
+          <div class="demo__out" id="hello-output" role="status" aria-live="polite">
+            Loading the greeting from HelloServlet…
+          </div>
+          <p class="demo__time" id="hello-time"></p>
+          <p class="demo__code">GET /hello?name=Ava → com.ek.HelloServlet → JSON</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3b. TECHNOLOGY STRIP ============ -->
+    <section class="section--tight">
+      <div class="container">
+        <div class="stats-strip reveal">
+          <div class="stat-strip__item">
+            <span class="stat-strip__value">Java 21</span>
+            <span class="stat-strip__label">Backend runtime</span>
+          </div>
+          <div class="stat-strip__item">
+            <span class="stat-strip__value">Servlet 6.0</span>
+            <span class="stat-strip__label">Configured in web.xml</span>
+          </div>
+          <div class="stat-strip__item">
+            <span class="stat-strip__value">Tomcat 10.1</span>
+            <span class="stat-strip__label">Web container</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3c. FEATURES ============ -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">What is inside</span>
+          <h2>Everything a small team needs, nothing it doesn't</h2>
+          <p>Six focused pieces that keep the platform fast to load, easy to read and simple to extend.</p>
+        </div>
+
+        <div class="grid grid--3">
+          <article class="card card--hover feature reveal">
+            <span class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9h8M8 13h5" /><path d="M21 12a8 8 0 0 1-8 8H8l-4 3v-6a8 8 0 1 1 17-5Z" /></svg>
+            </span>
+            <h3>Live servlet connection</h3>
+            <p>The home page calls <code>/hello</code> and prints the reply built by <code>HelloServlet</code>.</p>
+          </article>
+
+          <article class="card card--hover feature reveal" style="--d: 60ms">
+            <span class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 3v18M3 12h18" /></svg>
+            </span>
+            <h3>Clean design system</h3>
+            <p>One stylesheet of colours, spacing, cards and buttons keeps every page consistent.</p>
+          </article>
+
+          <article class="card card--hover feature reveal" style="--d: 120ms">
+            <span class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></svg>
+            </span>
+            <h3>Responsive layout</h3>
+            <p>Grids reflow from three columns on desktop to a single column on phones.</p>
+          </article>
+
+          <article class="card card--hover feature reveal">
+            <span class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+            </span>
+            <h3>Simple login session</h3>
+            <p><code>LoginServlet</code> stores the user in an HTTP session; the dashboard reads it back.</p>
+          </article>
+
+          <article class="card card--hover feature reveal" style="--d: 60ms">
+            <span class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z" /><path d="m4 7 8 6 8-6" /></svg>
+            </span>
+            <h3>Contact form with validation</h3>
+            <p>Fields are checked in the browser, then again in <code>ContactServlet</code> before saving.</p>
+          </article>
+
+          <article class="card card--hover feature reveal" style="--d: 120ms">
+            <span class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6" /></svg>
+            </span>
+            <h3>Beginner-friendly code</h3>
+            <p>Small classes, commented sections and no framework magic to learn first.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3d. HOW IT WORKS ============ -->
+    <section class="section section--wash">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">How it works</span>
+          <h2>Three steps from page to servlet</h2>
+          <p>The whole request path is short enough to follow in one sitting.</p>
+        </div>
+
+        <div class="grid grid--3 steps">
+          <article class="card step reveal">
+            <h3>Open a page</h3>
+            <p>Tomcat serves the static HTML from <code>src/main/webapp</code>, exactly as it is written.</p>
+          </article>
+          <article class="card step reveal" style="--d: 80ms">
+            <h3>JavaScript calls a URL</h3>
+            <p><code>fetch("/hello")</code> sends a request that <code>web.xml</code> maps to a servlet.</p>
+          </article>
+          <article class="card step reveal" style="--d: 160ms">
+            <h3>Java answers with JSON</h3>
+            <p>The servlet builds the reply and the page renders it without a reload.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3e. CALL TO ACTION ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <h2>Ready to look around?</h2>
+          <p>Sign in with the demo account to open the dashboard, or send a message and see the contact servlet respond.</p>
+          <a class="btn btn--ghost btn--lg" href="login.html">Sign in to the demo</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 4. FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a class="brand" href="index.html">
+            <span class="brand__mark" aria-hidden="true">ek</span>
+            Ek
+          </a>
+          <p class="footer__blurb">A calm, responsive platform built with HTML, CSS, JavaScript and Java Servlets.</p>
+        </div>
+
+        <div>
+          <h2 class="footer__title">Product</h2>
+          <ul class="footer__list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer__title">Account</h2>
+          <ul class="footer__list">
+            <li><a href="login.html">Sign in</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer__title">Support</h2>
+          <ul class="footer__list">
+            <li><a href="mailto:hello@ek.dev">hello@ek.dev</a></li>
+            <li><a href="contact.html">Send a message</a></li>
+            <li><a href="about.html">Our story</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> Ek. Built with Java Servlets, Maven and Tomcat.</span>
+        <a href="#main">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ 5. SCRIPTS ============ -->
+  <script src="js/main.js" defer></script>
+</body>
+</html>

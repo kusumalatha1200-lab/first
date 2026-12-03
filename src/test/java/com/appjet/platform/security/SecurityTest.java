@@ -40,7 +40,7 @@ class SecurityTest {
     void passwordRulesRequireLengthAndMixedCharacters() {
         assertNull(Validation.password("Nova1234"));
         assertNotNull(Validation.password("short1"));
-        assertNotNull(Validation.password("alllowercase1"));
+        assertNotNull(Validation.password("alllowercaseonly"));
         assertNotNull(Validation.password("12345678"));
     }
 

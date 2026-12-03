@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Nova</title>
+  <meta name="description" content="Talk to the Nova team about your workspace, migration or a question about the product. We reply within one business day.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/marketing.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="container">
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="index.html">
+          <span class="brand__mark"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-sparkles"></use></svg></span>
+          Nova
+        </a>
+
+        <div class="nav__links" id="nav-links">
+          <a class="nav__link" href="index.html">Home</a>
+          <a class="nav__link" href="about.html">About</a>
+          <a class="nav__link is-active" href="contact.html" aria-current="page">Contact</a>
+          <a class="nav__link" href="dashboard.html">Dashboard</a>
+          <div class="nav__mobile-actions">
+            <a class="btn btn--soft btn--block" href="login.html">Sign in</a>
+            <a class="btn btn--primary btn--block" href="register.html">Get started</a>
+          </div>
+        </div>
+
+        <div class="nav__actions">
+          <a class="btn btn--ghost" href="login.html">Sign in</a>
+          <a class="btn btn--primary" href="register.html">
+            Get started
+            <svg class="icon icon--trail" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg>
+          </a>
+        </div>
+
+        <button class="nav__toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-menu"></use></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero__inner">
+          <span class="pill">
+            <span class="pill__dot" aria-hidden="true"></span>
+            We reply within one business day
+          </span>
+          <h1>Let’s talk about your workspace.</h1>
+          <p>
+            Questions about features, migration or pricing? Send a note and a real person from the
+            Nova team will get back to you — no ticket queues.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-card" data-reveal>
+            <h2>Send a message</h2>
+            <p>Fields marked with an asterisk are required.</p>
+
+            <form class="auth__form" id="contact-form" data-contact-form novalidate>
+              <div class="form-alert" id="contact-alert" role="alert" hidden>
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-info"></use></svg>
+                <span id="contact-alert-text"></span>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="contact-name">Full name <span aria-hidden="true">*</span></label>
+                <div class="field__control">
+                  <svg class="field__icon" aria-hidden="true"><use href="assets/icons.svg#i-user"></use></svg>
+                  <input class="field__input" id="contact-name" name="name" type="text" autocomplete="name"
+                         placeholder="Alex Rivera" required aria-describedby="contact-name-error">
+                </div>
+                <p class="field__error" id="contact-name-error" data-error-for="name" hidden></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="contact-email">Email <span aria-hidden="true">*</span></label>
+                <div class="field__control">
+                  <svg class="field__icon" aria-hidden="true"><use href="assets/icons.svg#i-mail"></use></svg>
+                  <input class="field__input" id="contact-email" name="email" type="email" autocomplete="email"
+                         inputmode="email" placeholder="you@company.com" required aria-describedby="contact-email-error">
+                </div>
+                <p class="field__error" id="contact-email-error" data-error-for="email" hidden></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="contact-subject">Subject <span aria-hidden="true">*</span></label>
+                <div class="field__control">
+                  <svg class="field__icon" aria-hidden="true"><use href="assets/icons.svg#i-message"></use></svg>
+                  <input class="field__input" id="contact-subject" name="subject" type="text"
+                         placeholder="A quick question about dashboards" required aria-describedby="contact-subject-error">
+                </div>
+                <p class="field__error" id="contact-subject-error" data-error-for="subject" hidden></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="contact-message">Message <span aria-hidden="true">*</span></label>
+                <div class="field__control">
+                  <svg class="field__icon" aria-hidden="true" style="top:.95rem;transform:none"><use href="assets/icons.svg#i-message"></use></svg>
+                  <textarea class="field__input" id="contact-message" name="message" rows="5"
+                            placeholder="Tell us a little about your team and what you need…"
+                            required aria-describedby="contact-message-error" style="padding-left:2.75rem;resize:vertical"></textarea>
+                </div>
+                <p class="field__error" id="contact-message-error" data-error-for="message" hidden></p>
+                <p class="field__hint">Please keep it under 2,000 characters.</p>
+              </div>
+
+              <button class="btn btn--primary btn--block btn--lg" type="submit" data-submit>
+                Send message
+                <svg class="icon icon--trail" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg>
+              </button>
+
+              <div class="form-success" id="contact-success" role="status" hidden>
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>
+                <span id="contact-success-text">Thanks — your message is on its way.</span>
+              </div>
+            </form>
+          </div>
+
+          <div class="contact-side">
+            <div class="info-card" data-reveal>
+              <div class="info-card__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-mail"></use></svg></div>
+              <div>
+                <h3>Email</h3>
+                <p><a href="mailto:hello@nova.example">hello@nova.example</a><br>Product, billing and partnerships.</p>
+              </div>
+            </div>
+
+            <div class="info-card" data-reveal>
+              <div class="info-card__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-phone"></use></svg></div>
+              <div>
+                <h3>Phone</h3>
+                <p><a href="tel:+15550142288">+1 (555) 014-2288</a><br>Mon–Fri, 9:00–18:00 CET.</p>
+              </div>
+            </div>
+
+            <div class="info-card" data-reveal>
+              <div class="info-card__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-map-pin"></use></svg></div>
+              <div>
+                <h3>Studio</h3>
+                <p>14 Rue des Ateliers<br>75011 Paris, France</p>
+              </div>
+            </div>
+
+            <div class="info-card" data-reveal>
+              <div class="info-card__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-clock"></use></svg></div>
+              <div>
+                <h3>Response time</h3>
+                <p>Usually within a few hours during business days, always within one.</p>
+              </div>
+            </div>
+
+            <div class="faq" id="faq">
+              <details data-reveal>
+                <summary>
+                  Is there a free plan?
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-chevron-down"></use></svg>
+                </summary>
+                <p>Yes. You can create a workspace, invite your team and explore every core feature without a credit card.</p>
+              </details>
+              <details data-reveal>
+                <summary>
+                  Can you help migrate our current tools?
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-chevron-down"></use></svg>
+                </summary>
+                <p>We support imports from the most common project tools and will happily walk you through the first one.</p>
+              </details>
+              <details data-reveal>
+                <summary>
+                  Where is my data stored?
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-chevron-down"></use></svg>
+                </summary>
+                <p>In EU-hosted infrastructure with encrypted transport. Your data is never sold or shared with advertisers.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__about">
+          <a class="brand" href="index.html">
+            <span class="brand__mark"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-sparkles"></use></svg></span>
+            Nova
+          </a>
+          <p class="footer__tagline">
+            A minimalist workspace for teams who would rather do the work than manage the tools.
+          </p>
+          <div class="footer__socials">
+            <a class="social-link" href="contact.html" aria-label="Contact Nova">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-github"></use></svg>
+            </a>
+            <a class="social-link" href="contact.html" aria-label="Nova on social">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-x-social"></use></svg>
+            </a>
+            <a class="social-link" href="contact.html" aria-label="Nova on LinkedIn">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-linkedin"></use></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer__col">
+          <h3>Product</h3>
+          <ul class="footer__list">
+            <li><a href="index.html#features">Features</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="register.html">Get started</a></li>
+            <li><a href="about.html">Why Nova</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h3>Company</h3>
+          <ul class="footer__list">
+            <li><a href="about.html">About</a></li>
+            <li><a href="about.html#team">Team</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="contact.html#faq">Support</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h3>Account</h3>
+          <ul class="footer__list">
+            <li><a href="login.html">Sign in</a></li>
+            <li><a href="register.html">Create account</a></li>
+            <li><a href="dashboard.html">Your workspace</a></li>
+            <li><a href="api/health">System status</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> Nova Platform. All rights reserved.</span>
+        <div class="footer__legal">
+          <a href="about.html">Privacy</a>
+          <a href="about.html">Terms</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+  <script src="js/app.js" defer></script>
+  <script src="js/contact.js" defer></script>
+</body>
+</html>

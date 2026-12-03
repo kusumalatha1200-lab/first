@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create your account — Nova</title>
+  <meta name="description" content="Create your free Nova workspace in under a minute.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="auth">
+    <main class="auth__panel" id="main">
+      <div class="auth__card">
+        <div class="auth__topbar">
+          <a class="brand" href="index.html">
+            <span class="brand__mark"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-sparkles"></use></svg></span>
+            Nova
+          </a>
+          <a class="auth__back" href="index.html">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow-left"></use></svg>
+            Back to site
+          </a>
+        </div>
+
+        <h1 class="auth__title">Create your account</h1>
+        <p class="auth__subtitle">Free to start. No credit card, no setup call.</p>
+
+        <form class="auth__form" data-auth-form="register" novalidate>
+          <p class="form-alert" data-form-alert role="alert" hidden></p>
+
+          <div class="field">
+            <label class="field__label" for="reg-name">Full name</label>
+            <div class="field__control">
+              <svg class="icon field__icon" aria-hidden="true"><use href="assets/icons.svg#i-user"></use></svg>
+              <input class="field__input" id="reg-name" name="name" type="text"
+                     autocomplete="name" placeholder="Ava Bennett" required
+                     aria-describedby="reg-name-error">
+            </div>
+            <p class="field__error" id="reg-name-error" data-error-for="name" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="reg-email">Work email</label>
+            <div class="field__control">
+              <svg class="icon field__icon" aria-hidden="true"><use href="assets/icons.svg#i-mail"></use></svg>
+              <input class="field__input" id="reg-email" name="email" type="email"
+                     inputmode="email" autocomplete="email" placeholder="you@company.com" required
+                     aria-describedby="reg-email-error">
+            </div>
+            <p class="field__error" id="reg-email-error" data-error-for="email" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="reg-password">Password</label>
+            <div class="field__control">
+              <svg class="icon field__icon" aria-hidden="true"><use href="assets/icons.svg#i-lock"></use></svg>
+              <input class="field__input" id="reg-password" name="password" type="password"
+                     autocomplete="new-password" placeholder="Create a password" required
+                     aria-describedby="reg-password-error reg-password-hint">
+              <button class="field__toggle" type="button" data-toggle-password="reg-password"
+                      aria-label="Show password" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-eye"></use></svg>
+              </button>
+            </div>
+            <p class="field__hint" id="reg-password-hint">At least 8 characters, including a letter and a number.</p>
+            <p class="field__error" id="reg-password-error" data-error-for="password" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="reg-confirm">Confirm password</label>
+            <div class="field__control">
+              <svg class="icon field__icon" aria-hidden="true"><use href="assets/icons.svg#i-shield"></use></svg>
+              <input class="field__input" id="reg-confirm" name="confirm" type="password"
+                     autocomplete="new-password" placeholder="Repeat your password" required
+                     aria-describedby="reg-confirm-error">
+            </div>
+            <p class="field__error" id="reg-confirm-error" data-error-for="confirm" hidden></p>
+          </div>
+
+          <button class="btn btn--primary btn--block btn--lg" type="submit">
+            Create account
+            <svg class="icon icon--trail" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg>
+          </button>
+
+          <p class="field__hint">
+            By creating an account you agree to our
+            <a href="about.html">terms</a> and <a href="about.html">privacy policy</a>.
+          </p>
+        </form>
+
+        <p class="auth__footer">Already have an account? <a href="login.html">Sign in</a></p>
+      </div>
+    </main>
+
+    <aside class="auth__aside">
+      <div class="auth__topbar">
+        <a class="brand" href="index.html">
+          <span class="brand__mark"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-sparkles"></use></svg></span>
+          Nova
+        </a>
+      </div>
+
+      <div>
+        <h2 class="auth__aside-title">Everything you need, nothing you don't</h2>
+        <p class="auth__aside-text">
+          A focused workspace with just the essentials — projects, progress and the people
+          you work with.
+        </p>
+        <ul class="auth__aside-list check-list">
+          <li>
+            <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>
+            Set up your workspace in under a minute
+          </li>
+          <li>
+            <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>
+            Invite your team whenever you're ready
+          </li>
+          <li>
+            <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>
+            Your data stays yours — always
+          </li>
+        </ul>
+      </div>
+
+      <figure class="auth__aside-quote">
+        <blockquote>“We moved the whole team over in an afternoon. Nobody asked for a training session.”</blockquote>
+        <figcaption>Marcus Lee · Operations Lead, Fieldpoint</figcaption>
+      </figure>
+    </aside>
+  </div>
+
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+  <script src="js/app.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</body>
+</html>

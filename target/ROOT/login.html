@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in — Nova</title>
+  <meta name="description" content="Sign in to your Nova workspace.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="auth">
+    <main class="auth__panel" id="main">
+      <div class="auth__card">
+        <div class="auth__topbar">
+          <a class="brand" href="index.html">
+            <span class="brand__mark"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-sparkles"></use></svg></span>
+            Nova
+          </a>
+          <a class="auth__back" href="index.html">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow-left"></use></svg>
+            Back to site
+          </a>
+        </div>
+
+        <h1 class="auth__title">Welcome back</h1>
+        <p class="auth__subtitle">Sign in to pick up exactly where you left off.</p>
+
+        <form class="auth__form" data-auth-form="login" novalidate>
+          <p class="form-alert" data-form-alert role="alert" hidden></p>
+
+          <div class="field">
+            <label class="field__label" for="login-email">Email address</label>
+            <div class="field__control">
+              <svg class="icon field__icon" aria-hidden="true"><use href="assets/icons.svg#i-mail"></use></svg>
+              <input class="field__input" id="login-email" name="email" type="email"
+                     inputmode="email" autocomplete="email" placeholder="you@company.com"
+                     required aria-describedby="login-email-error">
+            </div>
+            <p class="field__error" id="login-email-error" data-error-for="email" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="login-password">Password</label>
+            <div class="field__control">
+              <svg class="icon field__icon" aria-hidden="true"><use href="assets/icons.svg#i-lock"></use></svg>
+              <input class="field__input" id="login-password" name="password" type="password"
+                     autocomplete="current-password" placeholder="Your password"
+                     required aria-describedby="login-password-error">
+              <button class="field__toggle" type="button" data-toggle-password="login-password"
+                      aria-label="Show password" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-eye"></use></svg>
+              </button>
+            </div>
+            <p class="field__error" id="login-password-error" data-error-for="password" hidden></p>
+          </div>
+
+          <div class="form-row">
+            <label class="checkbox">
+              <input type="checkbox" name="remember" value="1" checked>
+              <span>Keep me signed in</span>
+            </label>
+            <a class="form-row__link" href="contact.html">Forgot password?</a>
+          </div>
+
+          <button class="btn btn--primary btn--block btn--lg" type="submit">
+            Sign in
+            <svg class="icon icon--trail" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg>
+          </button>
+        </form>
+
+        <p class="auth__footer">New to Nova? <a href="register.html">Create an account</a></p>
+
+        <p class="auth__note">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-info"></use></svg>
+          <span>Demo workspace: <code>demo@appjet.dev</code> · <code>Demo1234</code></span>
+        </p>
+      </div>
+    </main>
+
+    <aside class="auth__aside">
+      <div class="auth__topbar">
+        <a class="brand" href="index.html">
+          <span class="brand__mark"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-sparkles"></use></svg></span>
+          Nova
+        </a>
+      </div>
+
+      <div>
+        <h2 class="auth__aside-title">A calmer place to run your work</h2>
+        <p class="auth__aside-text">
+          Projects, insights and people in one quiet, well-organised workspace — designed to keep
+          the important things in view.
+        </p>
+        <ul class="auth__aside-list check-list">
+          <li>
+            <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>
+            One dashboard for every project and teammate
+          </li>
+          <li>
+            <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>
+            Secure sessions with salted password hashing
+          </li>
+          <li>
+            <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>
+            Fast, responsive and accessible on every device
+          </li>
+        </ul>
+      </div>
+
+      <figure class="auth__aside-quote">
+        <blockquote>“Nova replaced three tools and a weekly status meeting. It just gets out of the way.”</blockquote>
+        <figcaption>Priya Raman · Head of Product, Northwind</figcaption>
+      </figure>
+    </aside>
+  </div>
+
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+  <script src="js/app.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</body>
+</html>
